@@ -37,7 +37,7 @@ const data=[
 const key="inverter-checklist-v1";let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem(key)||"[]"))}catch(e){}
 const list=document.getElementById("list");
 data.forEach(([n,t,v,explanation,valueMeaning])=>{const row=document.createElement("label");row.className="program";const d=document.createElement("div");d.className="details";
-[["number","البرنامج "+n],["name",t],["explanation",explanation],["value","القيمة الحالية: "+v],["value-meaning",valueMeaning]].forEach(([cls,s])=>{const el=document.createElement("div");el.className=cls;el.textContent=s;d.append(el)});
+[["number","البرنامج "+n],["name",t],["explanation",explanation],["value",""+v],["value-meaning",valueMeaning]].forEach(([cls,s])=>{const el=document.createElement("div");el.className=cls;el.textContent=s;d.append(el)});
 const c=document.createElement("input");c.type="checkbox";c.checked=done.has(n);c.setAttribute("aria-label","تم تنفيذ البرنامج "+n);
 c.addEventListener("change",()=>{c.checked?done.add(n):done.delete(n);save();update()});row.append(d,c);list.append(row)});
 function save(){try{localStorage.setItem(key,JSON.stringify([...done]))}catch(e){}}
